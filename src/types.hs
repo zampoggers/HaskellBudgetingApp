@@ -34,7 +34,8 @@ data BudgetEntry = BudgetEntry
 
 --sets the profile of overall budget entries
 data BudgetProfie = BudgetProfile
-    {   bpName      :: Text
+    {   
+        bpName      :: Text
     ,   bpEntries   :: [BudgetEntry]
     } deriving (Show, Eq)
 

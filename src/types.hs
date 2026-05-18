@@ -3,13 +3,15 @@ module Types where
 import Data.Time (Day)
 import Data.Text (Text)
 
+--type module housing core domain types for the budgeting application
+--all other modules import from here as the single source of data definitions.
 
--- Stored in cents to avoid floating point issues
+-- Stored in cents to avoid floating point issues, typical in money handling applications
 newtype Amount = Amount Int 
     deriving (Show, Eq, Ord)
 
 data TransactionType = Income | Expense
-    deriving (Show, Eq)
+    deriving (Show, Eq, Ord)
 
 newtype Category = Category Text
     deriving (Show, Eq, Ord)
@@ -25,15 +27,15 @@ data Transaction = Transaction
     ,   tNote       :: Text
     } deriving (Show, Eq)
 
---allows the user to set a budget per category
+--data type to allow the user to set a budget per category
 data BudgetEntry = BudgetEntry
     {
         bCategory   :: Category
     ,   bLimit      :: Amount
     } deriving (Show, Eq)
 
---sets the profile of overall budget entries
-data BudgetProfie = BudgetProfile
+--data type that allows the user to set the profile of overall budget entries
+data BudgetProfile = BudgetProfile
     {   
         bpName      :: Text
     ,   bpEntries   :: [BudgetEntry]
@@ -51,4 +53,4 @@ data CategorySummary = CategorySummary
 
 --a basic status flag for determining if the budget is being met or not
 data BudgetStatus = UnderBudget | AtBudget | OverBudget
-    deriving (Show, Eq)
+    deriving (Show, Eq, Ord)
